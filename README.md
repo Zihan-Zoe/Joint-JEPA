@@ -3,110 +3,98 @@
 **Zihan Jin, Shawn Li, Yuehan Qin, Defu Cao, Yue Zhao**  
 *University of Southern California*
 
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-red)](paper/VA-JEPA.pdf)
-[![Hugging Face Data & Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-VA--JEPA-yellow)](https://huggingface.co/datasets/Zihan-Zoe/VA-JEPA)
-[![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b)](paper/VA-JEPA.pdf)
+[![Data & Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Data%20%26%20Checkpoints-yellow)](https://huggingface.co/datasets/Zihan-Zoe/VA-JEPA)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6a4ce2)](LICENSE)
+
+<p align="center">
+  <img src="assets/teaser.png" width="100%" alt="VA-JEPA: one model, different masks">
+</p>
 
 > **Actions are not merely conditions of a world model; they are part of the world being modeled.**
 
-**Paper:** [paper/VA-JEPA.pdf](paper/VA-JEPA.pdf)
-
----
-
 ## Overview
 
-Mainstream JEPA world models inherit an asymmetric problem definition: actions are supplied only as one-way conditioning inputs while visual states are the sole prediction targets, $\hat{z}_{t+1} = F_\theta(z_t, a_t)$.
+Today's JEPA world models learn one mapping: given the current frame and an action, predict the next frame. Inferring the action behind a transition then needs a separate inverse model, and planning needs a policy head or thousands of sampled rollouts.
 
-**VA-JEPA** recasts world modeling as **equal-footing multimodal masked predictive learning** over interleaved video–action trajectories,
-$$X = [u_0, b_0, u_1, b_1, \dots, b_{T-2}, u_{T-1}], \qquad \hat{Z}_{\text{masked}} = F_\theta(Z_{\text{visible}}, M),$$
-inside a **single shared 4-layer bidirectional Transformer**—with **zero dedicated forward predictor, zero separate inverse dynamics model, and zero separate policy head**.
+**VA-JEPA** writes a trajectory as one interleaved sequence of frames and actions and trains a single bidirectional Transformer to fill in whatever is masked:
 
-### Why Smaller, Faster, and One-Model Multi-Capability?
-- **Smaller:** `1.15M` parameters on frozen `DINOv2` features (**17× smaller** than official `DINO-WM` `19.7M`; **15.7× smaller** than `LeWM` `18.0M`), and **`8.15M` vs. `18.03M` (2.2× smaller)** even when training the *exact same* from-scratch raw-pixel `ViT-Tiny` encoder against official `LeWM`.
-- **Faster (5–7× Speedup via Zero-Search 1-Shot Planning):** Places start context and terminal goal at the window boundaries and reads out an action plan in **one forward pass (`1.8–2.0 ms`, zero search)** instead of `1,000+` CEM rollouts.
-- **Two Action-Blindness Laws Diagnosed & Cured:**
-  1. *Orthogonal Subspace Segregation:* Applying joint covariance/KL regularization to `[u; b]` splits video and action into disjoint orthogonal subspaces (`ActSep = 0.006`, `2.0%` CEM despite `0.793` open-loop $R^2$).
-  2. *Temporal Interpolation Shortcuts:* Pure i.i.d. random per-token masking lets bidirectional attention linearly interpolate adjacent frames without reading actions (`ActSep = 0.062`, `12–18%` CEM).
-  - **Cure:** Vision-only isotropic Gaussian regularization (`i.i.d. SIGReg` or drop-in variance-reduced `Orth-SIGReg`) + **Block-Span Joint Masking**.
+- **Mask the future** → forward prediction
+- **Mask the actions** → action inference
+- **Keep only the start and the goal** → planning, in a single forward pass with no search
 
----
+One model, one checkpoint, different masks.
 
-## Headline Results (`N = 300`, 50 Held-Out Tasks, Seed 42)
-
-### 1. Main 4-Domain Official Benchmark (Frozen `DINOv2`, Matched `1.15M` Backbone)
-| Env (`N=300`) | Official `DINO-WM` (`19.7M`, CEM) | Official `LeWM` (`18.0M`, CEM) | `Fwd-Only` + `i.i.d.` (`1.15M`, CEM) | `Fwd-Only` + `Orth` (`1.15M`, CEM) | **`VA-JEPA` + `i.i.d.`** (`1-Shot` / **CEM**) | **`VA-JEPA` + `Orth`** (`1-Shot` / **CEM**) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`TwoRoom`** | **100.0%** | 70.0% | 96.0% | 92.0% | 98.0% (`2.0ms`) / **100.0%** | 96.0% (`1.8ms`) / **100.0%** |
-| **`3D Cube` (UR5e)** | 62.0% | 64.0% | 66.0% | 62.0% | 76.0% / **78.0%** | **78.0%** (`44.9mm`) / 74.0% |
-| **`Push-T`** | 28.0% | 76.0% | 30.0% | 18.0% | 24.0% / 26.0% | 28.0% / **38.0%** |
-| **`Reacher`** | 28.0% | 64.0% | 68.0% | **86.0%** | 8.0% / 46.0% | 8.0% / 50.0% |
-| **4-Env Mean (CEM)** | 54.5% | 68.5% | 65.0% | 64.5% | 62.5% | **65.5%** |
-| **3-Env Mean (excl. Reacher)** | 63.3% | 70.0% | 64.0% | 57.3% | 68.0% (`1-Shot` 66.0%) | **70.7%** (`1-Shot` **67.3%**) |
-
-### 2. End-to-End From-Scratch Raw-Pixel `ViT-Tiny` (Identical Pixel Encoder, `2.2×` Smaller)
-| Raw $224{\times}224$ Pixels (`N=300`) | Official `LeWM` (`18.03M`, CEM) | **Pixel `VA-JEPA` (`8.15M`, 1-Shot)** | **Pixel `VA-JEPA` (`8.15M`, CEM)** | Best Gain vs. `LeWM` | Speedup |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`TwoRoom`** | 84.0% (`23.1px`, `17.3s`) | **88.0%** (**`18.4px`**, `3.4s`) | 82.0% (`19.3px`, `5.9s`) | **+4.0 pp** | **5.1×** |
-| **`BallInCup`** | 16.0% (`8.71cm`, `93.3s`) | **58.0%** (`5.54cm`, `12.4s`) | **78.0%** (**`5.05cm`**, `12.3s`) | **+62.0 pp (4.9×)** | **7.6×** |
-| **2-Domain Mean** | 50.0% | **73.0%** | **80.0%** | **+33.0 pp (83.0%)** | **6.3×** |
-
-### 3. Non-Rigid Fluid Dynamics & Zero-Retrain OOD (`FluidRowing-NS`, Zero-Dye 2D Navier–Stokes)
-- **`Fwd-Only` (`Orth`):** Nominal CEM `74.0%` | Moving Camera `±28px` `70.0%` | Visual OOD `74.0%`
-- **`VA-JEPA` (`Orth`):** Zero-Search 1-Shot **`98.0%`** | Nominal CEM **`98.0%`** | Moving Camera `90.0%` | Visual OOD **`100.0%`**
-- **`VA-JEPA` (`i.i.d.`):** Zero-Search 1-Shot **`98.0%`** | Nominal CEM `96.0%` | Moving Camera **`94.0%`** | Visual OOD `98.0%`
-
----
+Naive joint training collapses into *action blindness*: frames are predicted well, but the predictions ignore the actions. VA-JEPA removes its two causes with **Block-Span Joint Masking** (masking whole contiguous blocks, so the model cannot interpolate between neighboring frames) and **visual-only regularization** (SIGReg on frame tokens only).
 
 ## Repository Structure
 
 ```text
 VA-JEPA/
 ├── va_jepa/
-│   ├── model.py        # VAJEPABlock (1.15M), PixelVAJEPA (8.15M ViT-Tiny), ForwardOnlyJEPA
-│   ├── masks.py        # Block-Span Joint Masking + Strictly Unseen Eval Masks (Infill & Backward)
-│   ├── sigreg.py       # i.i.d. SIGReg & Orth-QMC SIGReg (Epps-Pulley + Haar QR)
-│   ├── planner.py      # Zero-Search 1-Shot (~1.8 ms) Direct Planner & Warm-Seeded CEM
-│   └── metrics.py      # Effective Rank, Ridge Probe R^2, Counterfactual ActSepRatio
+│   ├── model.py      # VAJEPABlock (frozen-feature model), PixelVAJEPA (ViT-Tiny from pixels), ForwardOnlyJEPA
+│   ├── masks.py      # Block-Span Joint Masking and the unseen evaluation masks
+│   ├── sigreg.py     # SIGReg (i.i.d. slices, default) and Orth-SIGReg (orthogonal slices)
+│   ├── planner.py    # 1-Shot planner (one forward pass) and CEM
+│   └── metrics.py    # probes, effective rank, counterfactual action separation
 ├── scripts/
-│   ├── train_va_jepa_features.py   # Train on cached DINOv2 4x4 features
-│   ├── train_va_jepa_pixels.py     # Train end-to-end from-scratch pixel ViT-Tiny
-│   ├── eval_orth_sigreg_slope.py      # Verify M-projection variance reduction slope
-│   └── reproduce_tables.py            # Verify all paper tables directly from results/*.json
-└── results/                           # Complete archived JSON results for Tables 1–6
+│   ├── train_va_jepa_features.py   # train on cached DINOv2 features
+│   ├── train_va_jepa_pixels.py     # train end-to-end from raw pixels
+│   ├── eval_orth_sigreg_slope.py   # estimator-variance check for Orth-SIGReg
+│   └── reproduce_tables.py         # print the paper tables from results/*.json
+├── results/          # archived result JSONs for every table in the paper
+├── assets/           # project-page figures
+└── paper/VA-JEPA.pdf
 ```
-
----
 
 ## Quick Start
 
 ```bash
 pip install -r requirements.txt
 
-# 1. Verify all 6 paper tables directly from archived benchmark JSONs
+# Print the paper tables from the archived result files
 python scripts/reproduce_tables.py
 
-# 2. Verify Orth-SIGReg vs i.i.d. SIGReg estimator variance slope
-python scripts/eval_orth_sigreg_slope.py
+# Train VA-JEPA on cached DINOv2 features (use --mode fwd_only for the forward-only baseline)
+python scripts/train_va_jepa_features.py --data path/to/features.pt --mode joint --sigreg iid
 
-# 3. Train VA-JEPA on cached DINOv2 4x4 features
-python scripts/train_va_jepa_features.py --data path/to/features.pt --mode joint --sigreg orth
-
-# 4. Train from-scratch raw-pixel ViT-Tiny Pixel VA-JEPA
-python scripts/train_va_jepa_pixels.py --data path/to/pixels.pt --sigreg orth
+# Train VA-JEPA end-to-end from raw pixels (ViT-Tiny encoder)
+python scripts/train_va_jepa_pixels.py --data path/to/pixels.pt --sigreg iid
 ```
 
-### Data & Checkpoints
-- **Official 4-Domain Benchmarks (`TwoRoom`, `OGBCube`, `Push-T`, `Reacher`):** Provided by [`stable-worldmodel`](https://github.com/facebookresearch/stable-worldmodel).
-- **Archived Benchmark JSONs & Trained From-Scratch Pixel `ViT-Tiny` Checkpoints:** Hosted on Hugging Face at [`Zihan-Zoe/VA-JEPA`](https://huggingface.co/datasets/Zihan-Zoe/VA-JEPA).
+`--sigreg orth` switches to the orthogonal-slice variant used in the ablations.
 
----
+## Data and Checkpoints
+
+- **Environments.** TwoRoom, 3D Cube, Push-T and Reacher come from [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel). FluidRowing-NS is our own Navier–Stokes environment; it is described in the paper appendix.
+- **Result files and checkpoints** are on Hugging Face: [Zihan-Zoe/VA-JEPA](https://huggingface.co/datasets/Zihan-Zoe/VA-JEPA).
+
+## License
+
+| What | License |
+| :--- | :--- |
+| Code in this repository | [MIT](LICENSE) |
+| Result JSONs and released checkpoints (Hugging Face) | MIT |
+| Paper PDF (`paper/VA-JEPA.pdf`) | © 2026 the authors; the arXiv version carries its own license |
+
+Third-party components keep their own licenses:
+
+| Component | Used for | License |
+| :--- | :--- | :--- |
+| [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel) | benchmark environments | MIT |
+| [OGBench](https://github.com/seohongpark/ogbench) | 3D Cube | MIT |
+| [Diffusion Policy](https://github.com/real-stanford/diffusion_policy) | Push-T | MIT |
+| [DeepMind Control Suite](https://github.com/google-deepmind/dm_control) | Reacher, BallInCup | Apache-2.0 |
+| [DINOv2](https://github.com/facebookresearch/dinov2) | frozen visual features | Apache-2.0 |
+| [LeWM](https://github.com/lucas-maes/le-wm) | baseline (official code) | MIT |
+| [DINO-WM](https://github.com/gaoyuezhou/dino_wm) | baseline (official code) | MIT |
 
 ## Citation
 
 ```bibtex
 @article{jin2026vajepa,
-  title={VA-JEPA: Video--Action Joint-Embedding Prediction},
-  author={Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
-  year={2026}
+  title   = {VA-JEPA: Video--Action Joint-Embedding Prediction},
+  author  = {Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
+  year    = {2026}
 }
 ```
