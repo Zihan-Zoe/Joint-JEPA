@@ -1,0 +1,35 @@
+{
+  "cube": {
+    "lewm": {
+      "train": {
+        "n_params": 18034628,
+        "train_sec": 790.0101993700955
+      },
+      "cem": {
+        "sr": 58.0,
+        "nt_sr": 37.5,
+        "err_mm": 94.3,
+        "wall_s": 49.4
+      }
+    },
+    "pixel_joint_jepa": {
+      "train": {
+        "n_params": 8160217,
+        "train_sec": 615.2987345089205
+      },
+      "1shot": {
+        "sr": 66.0,
+        "nt_sr": 46.9,
+        "err_mm": 64.0,
+        "wall_s": 30.0
+      },
+      "cem": {
+        "sr": 70.0,
+        "nt_sr": 53.1,
+        "err_mm": 64.2,
+        "wall_s": 31.3
+      }
+    }
+  },
+  "wall_sec": 1689.2
+}
