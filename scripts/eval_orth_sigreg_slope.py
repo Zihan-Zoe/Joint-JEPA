@@ -11,7 +11,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mva_jepa import FlexibleSIGReg, measure_sigreg_estimator_variance  # noqa: E402
+from va_jepa import FlexibleSIGReg, measure_sigreg_estimator_variance  # noqa: E402
 
 
 def main() -> None:
