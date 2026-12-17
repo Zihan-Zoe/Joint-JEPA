@@ -91,10 +91,16 @@ Third-party components keep their own licenses:
 
 ## Citation
 
+The arXiv identifier will be filled in once the paper is posted.
+
 ```bibtex
 @article{jin2026vajepa,
-  title   = {VA-JEPA: Video--Action Joint-Embedding Prediction},
-  author  = {Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
-  year    = {2026}
+  title         = {VA-JEPA: Video--Action Joint-Embedding Prediction},
+  author        = {Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
+  journal       = {arXiv preprint arXiv:XXXX.XXXXX},
+  eprint        = {XXXX.XXXXX},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  year          = {2026}
 }
 ```
