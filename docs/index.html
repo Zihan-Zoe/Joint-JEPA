@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VA-JEPA: Video–Action Joint-Embedding Prediction</title>
-<meta name="description" content="VA-JEPA: one world model, different masks. Forward prediction, action inference, and planning from a single bidirectional Transformer.">
-<meta property="og:title" content="VA-JEPA: Video–Action Joint-Embedding Prediction">
+<title>MVA-JEPA: Masked Video–Action Joint-Embedding Prediction</title>
+<meta name="description" content="MVA-JEPA: one world model, different masks. Forward prediction, action inference, and planning from a single bidirectional Transformer.">
+<meta property="og:title" content="MVA-JEPA: Masked Video–Action Joint-Embedding Prediction">
 <meta property="og:description" content="One world model, different masks: forward prediction, action inference, and search-free planning from one Transformer.">
-<meta property="og:image" content="https://zihan-zoe.github.io/VA-JEPA/assets/teaser.png">
+<meta property="og:image" content="https://zihan-zoe.github.io/MVA-JEPA/assets/teaser.png">
 <style>
   :root{--ink:#1e1b3a;--ink2:#5a5670;--violet:#6a4ce2;--violet-lt:#f4f1fe;--orange:#f47230;--line:#e6e3f0;--bg:#ffffff}
   *{box-sizing:border-box}
@@ -48,14 +48,14 @@
 <body>
 <div class="wrap">
 <header>
-  <h1><span class="name">VA-JEPA</span></h1>
-  <p class="sub">Video–Action Joint-Embedding Prediction</p>
+  <h1><span class="name">MVA-JEPA</span></h1>
+  <p class="sub">Masked Video–Action Joint-Embedding Prediction</p>
   <p class="authors">Zihan Jin · Shawn Li · Yuehan Qin · Defu Cao · Yue Zhao</p>
   <p class="affil">University of Southern California</p>
   <div class="links">
-    <a class="btn" href="https://github.com/Zihan-Zoe/VA-JEPA/blob/main/paper/VA-JEPA.pdf">Paper (PDF)</a>
-    <a class="btn" href="https://github.com/Zihan-Zoe/VA-JEPA">Code</a>
-    <a class="btn" href="https://huggingface.co/datasets/Zihan-Zoe/VA-JEPA">Data &amp; Checkpoints</a>
+    <a class="btn" href="https://github.com/Zihan-Zoe/MVA-JEPA/blob/main/paper/MVA-JEPA.pdf">Paper (PDF)</a>
+    <a class="btn" href="https://github.com/Zihan-Zoe/MVA-JEPA">Code</a>
+    <a class="btn" href="https://huggingface.co/datasets/Zihan-Zoe/MVA-JEPA">Data &amp; Checkpoints</a>
   </div>
 </header>
 
@@ -65,12 +65,12 @@
 
 <section>
   <h2>Abstract</h2>
-  <p>Today's JEPA world models learn a single mapping: given the current frame and an action, predict the next frame. Inferring the action behind a transition then needs a separate inverse dynamics model, and planning needs a policy head or thousands of sampled rollouts. We introduce VA-JEPA, which writes a trajectory as one interleaved sequence of frames and actions and trains a single bidirectional Transformer to fill in whatever is masked. Masking the future gives forward prediction, masking the actions gives action inference, and keeping only the start and the goal gives planning: one model, different masks. Planning thus becomes masked inference rather than search. Naive joint training, however, collapses into action blindness: the model predicts frames accurately while its predictions become insensitive to the actions. We identify two causes of this collapse and eliminate both with block-span masking and visual-only regularization. The resulting 1.15M model plans in a single 1.8 ms forward pass without CEM, and this search-free plan already beats the CEM planners of matched and larger baselines on 3D Cube (76–78% vs. at most 66%) and on a Navier–Stokes fluid task (98% vs. 74%); when more accuracy is needed, the same plan warm-starts CEM. Overall, VA-JEPA beats a matched forward-only predictor on three of four core domains and outperforms the 17× larger DINO-WM by 11% on average. It reaches 94% under a moving camera and 100% under brightness and noise shifts, and, trained from raw pixels with the same ViT-Tiny encoder as LeWM at less than half its size, beats LeWM on both tested domains.</p>
+  <p>Today's JEPA world models learn a single mapping: given the current frame and an action, predict the next frame. Inferring the action behind a transition then needs a separate inverse dynamics model, and planning needs a policy head or thousands of sampled rollouts. We introduce MVA-JEPA, which writes a trajectory as one interleaved sequence of frames and actions and trains a single bidirectional Transformer to fill in whatever is masked. Masking the future gives forward prediction, masking the actions gives action inference, and keeping only the start and the goal gives planning: one model, different masks. Planning thus becomes masked inference rather than search. Naive joint training, however, collapses into action blindness: the model predicts frames accurately while its predictions become insensitive to the actions. We identify two causes of this collapse and eliminate both with block-span masking and visual-only regularization. The resulting 1.15M model plans in a single 1.8 ms forward pass without CEM, and this search-free plan already beats the CEM planners of matched and larger baselines on 3D Cube (76–78% vs. at most 66%) and on a Navier–Stokes fluid task (98% vs. 74%); when more accuracy is needed, the same plan warm-starts CEM. Overall, MVA-JEPA beats a matched forward-only predictor on three of four core domains and outperforms the 17× larger DINO-WM by 11% on average. It reaches 94% under a moving camera and 100% under brightness and noise shifts, and, trained from raw pixels with the same ViT-Tiny encoder as LeWM at less than half its size, beats LeWM on both tested domains.</p>
 </section>
 
 <section>
   <h2>One model, different masks</h2>
-  <p>VA-JEPA writes a trajectory as one interleaved sequence of frames and actions, and a single bidirectional Transformer predicts whatever part is masked. Each task is just a different mask on the same weights.</p>
+  <p>MVA-JEPA writes a trajectory as one interleaved sequence of frames and actions, and a single bidirectional Transformer predicts whatever part is masked. Each task is just a different mask on the same weights.</p>
   <div class="cards">
     <div class="card"><div class="mask">Mask the future</div><div class="task">Forward prediction</div><p>Predict the frames that follow from the past and the actions.</p></div>
     <div class="card"><div class="mask">Mask the actions</div><div class="task">Action inference</div><p>Recover the actions that explain an observed transition.</p></div>
@@ -90,8 +90,8 @@
 <section>
   <h2>BibTeX</h2>
   <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText);this.textContent='Copied'">Copy</button>
-<pre id="bib">@article{jin2026vajepa,
-  title         = {VA-JEPA: Video--Action Joint-Embedding Prediction},
+<pre id="bib">@article{jin2026mvajepa,
+  title         = {MVA-JEPA: Masked Video--Action Joint-Embedding Prediction},
   author        = {Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
   journal       = {arXiv preprint arXiv:XXXX.XXXXX},
   eprint        = {XXXX.XXXXX},
@@ -102,7 +102,7 @@
 </section>
 </div>
 <footer>
-  Code, result files and checkpoints are released under the MIT License. Third-party environments and models keep their own licenses; see the <a href="https://github.com/Zihan-Zoe/VA-JEPA#license">repository</a>.
+  Code, result files and checkpoints are released under the MIT License. Third-party environments and models keep their own licenses; see the <a href="https://github.com/Zihan-Zoe/MVA-JEPA#license">repository</a>.
 </footer>
 </body>
 </html>

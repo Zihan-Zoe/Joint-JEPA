@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train VA-JEPA (or parameter-matched Forward-Only JEPA) on cached DINOv2 4x4 features.
+"""Train MVA-JEPA (or parameter-matched Forward-Only JEPA) on cached DINOv2 4x4 features.
 
 Expected input `.pt` file format:
     {
@@ -22,7 +22,7 @@ import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from va_jepa import ForwardOnlyJEPA, VAJEPABlock, va_jepa_loss  # noqa: E402
+from mva_jepa import ForwardOnlyJEPA, MVAJEPABlock, mva_jepa_loss  # noqa: E402
 
 
 def train(args: argparse.Namespace) -> None:
@@ -37,7 +37,7 @@ def train(args: argparse.Namespace) -> None:
     act_dim = int(a_tr.shape[-1])
 
     if args.mode == "joint":
-        model = VAJEPABlock(
+        model = MVAJEPABlock(
             d_lat=args.d_lat,
             t_win=args.t_win,
             act_dim=act_dim,
@@ -61,7 +61,7 @@ def train(args: argparse.Namespace) -> None:
 
     n_params = sum(p.numel() for p in model.parameters())
     print(
-        f"[VA-JEPA] mode={args.mode} sigreg={args.sigreg} M={args.num_proj} "
+        f"[MVA-JEPA] mode={args.mode} sigreg={args.sigreg} M={args.num_proj} "
         f"params={n_params:,} N={len(v_tr)} steps={args.steps}",
         flush=True,
     )
@@ -87,7 +87,7 @@ def train(args: argparse.Namespace) -> None:
             b_seq = model.encode_action(a_seq)
             mask = model.sample_block_masks(args.batch_size, device, expose_single_boundary=True)
             u_hat, a_hat = model.forward_masked(u_seq, b_seq, mask)
-            loss, stats = va_jepa_loss(
+            loss, stats = mva_jepa_loss(
                 u_hat, u_seq, a_hat, a_seq, mask, model.sigreg, sub_steps=sub_steps, reg_weight=args.reg_weight
             )
         else:
@@ -119,7 +119,7 @@ def train(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train VA-JEPA on cached DINOv2 4x4 features.")
+    parser = argparse.ArgumentParser(description="Train MVA-JEPA on cached DINOv2 4x4 features.")
     parser.add_argument("--data", type=str, required=True, help="Path to cached .pt feature dataset.")
     parser.add_argument("--mode", type=str, default="joint", choices=["joint", "fwd_only"])
     parser.add_argument("--sigreg", type=str, default="orth", choices=["orth", "iid"])

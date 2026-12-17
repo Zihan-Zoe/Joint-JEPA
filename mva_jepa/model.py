@@ -1,15 +1,15 @@
-"""Core VA-JEPA architectures (frozen-feature 1.15M, pixel ViT-Tiny 8.15M, and Fwd-Only control)."""
+"""Core MVA-JEPA architectures (frozen-feature 1.15M, pixel ViT-Tiny 8.15M, and Fwd-Only control)."""
 
 from __future__ import annotations
 
 import torch
 import torch.nn as nn
 
-from va_jepa.masks import sample_block_span_masks
-from va_jepa.sigreg import FlexibleSIGReg
+from mva_jepa.masks import sample_block_span_masks
+from mva_jepa.sigreg import FlexibleSIGReg
 
 
-class VAJEPABlock(nn.Module):
+class MVAJEPABlock(nn.Module):
     """Unified 1.15M bidirectional Transformer for interleaved video-action predictive learning.
 
     Expects 4x4 spatially pooled DINOv2-S/14 patch features (shape [B, T, 4, 4, 384]) and
@@ -164,11 +164,11 @@ class ForwardOnlyJEPA(nn.Module):
         return self.pred_head(h)
 
 
-class PixelVAJEPA(nn.Module):
-    """End-to-end from-scratch 8.15M raw-pixel ViT-Tiny VA-JEPA (2.2x smaller than 18.03M LeWM).
+class PixelMVAJEPA(nn.Module):
+    """End-to-end from-scratch 8.15M raw-pixel ViT-Tiny MVA-JEPA (2.2x smaller than 18.03M LeWM).
 
     Uses a from-scratch ViT-Tiny encoder (192-d, 12 layers, 3 heads, patch 14, 224x224 RGB)
-    paired with a 4-layer bidirectional VA-JEPA Transformer over T=4 windows (7 tokens).
+    paired with a 4-layer bidirectional MVA-JEPA Transformer over T=4 windows (7 tokens).
     """
 
     def __init__(
@@ -276,7 +276,7 @@ class PixelVAJEPA(nn.Module):
         return mask
 
 
-def va_jepa_loss(
+def mva_jepa_loss(
     u_hat: torch.Tensor,
     u_seq: torch.Tensor,
     a_hat: torch.Tensor,
@@ -286,7 +286,7 @@ def va_jepa_loss(
     sub_steps: int = 5,
     reg_weight: float = 0.09,
 ) -> tuple[torch.Tensor, dict[str, float]]:
-    """Compute VA-JEPA objective: L_vis + 0.5 * L_act(sub + net-impulse) + reg_weight * L_SIGReg(u)."""
+    """Compute MVA-JEPA objective: L_vis + 0.5 * L_act(sub + net-impulse) + reg_weight * L_SIGReg(u)."""
     v_mask = mask[:, 0::2]
     a_mask = mask[:, 1::2]
     l_v = (
