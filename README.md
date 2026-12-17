@@ -4,12 +4,13 @@
 **Zihan Jin, Shawn Li, Yuehan Qin, Defu Cao, Yue Zhao**  
 *University of Southern California*
 
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-red)](paper/Joint-JEPA.pdf)
 [![Hugging Face Data & Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Joint--JEPA-yellow)](https://huggingface.co/datasets/Zihan-Zoe/Joint-JEPA)
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
 > **Actions are not merely conditions of a world model; they are part of the world being modeled.**
 
-*(Paper PDF will be linked here upon release.)*
+**Paper:** [paper/Joint-JEPA.pdf](paper/Joint-JEPA.pdf)
 
 ---
 
