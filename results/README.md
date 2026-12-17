@@ -1,6 +1,6 @@
 # Archived Benchmark JSON Results
 
-Every file in this folder maps directly to a table in the paper (*VA-JEPA: Masked Video–Action Joint-Embedding Prediction*) and can be verified via:
+Every file in this folder maps directly to a table in the paper (*VA-JEPA: Video–Action Joint-Embedding Prediction*) and can be verified via:
 
 ```bash
 python scripts/reproduce_tables.py
