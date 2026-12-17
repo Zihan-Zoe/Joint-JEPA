@@ -1,4 +1,4 @@
-# VA-JEPA: Video–Action Joint-Embedding Prediction
+# VA-JEPA: Masked Video–Action Joint-Embedding Prediction
 
 **Zihan Jin, Shawn Li, Yuehan Qin, Defu Cao, Yue Zhao**  
 *University of Southern California*
@@ -95,7 +95,7 @@ The arXiv identifier will be filled in once the paper is posted.
 
 ```bibtex
 @article{jin2026vajepa,
-  title         = {VA-JEPA: Video--Action Joint-Embedding Prediction},
+  title         = {VA-JEPA: Masked Video--Action Joint-Embedding Prediction},
   author        = {Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
   journal       = {arXiv preprint arXiv:XXXX.XXXXX},
   eprint        = {XXXX.XXXXX},

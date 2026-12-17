@@ -1,4 +1,4 @@
-"""VA-JEPA: Video–Action Joint-Embedding Prediction."""
+"""VA-JEPA: Masked Video–Action Joint-Embedding Prediction."""
 
 from va_jepa.masks import (
     make_forward_block_mask,
