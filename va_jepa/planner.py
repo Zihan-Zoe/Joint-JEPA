@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import torch
 
-from joint_jepa.masks import make_forward_block_mask, make_planning_block_mask
-from joint_jepa.model import ForwardOnlyJEPA, JointJEPABlock, PixelJointJEPA
+from va_jepa.masks import make_forward_block_mask, make_planning_block_mask
+from va_jepa.model import ForwardOnlyJEPA, VAJEPABlock, PixelVAJEPA
 
 
 @torch.no_grad()
 def plan_1shot(
-    model: JointJEPABlock,
+    model: VAJEPABlock,
     u_prev: torch.Tensor,
     u_cur: torch.Tensor,
     a_prev: torch.Tensor,
@@ -34,7 +34,7 @@ def plan_1shot(
 
 @torch.no_grad()
 def plan_joint_cem(
-    model: JointJEPABlock,
+    model: VAJEPABlock,
     u_prev: torch.Tensor,
     u_cur: torch.Tensor,
     a_prev: torch.Tensor,
@@ -122,7 +122,7 @@ def plan_forward_cem(
 
 @torch.no_grad()
 def plan_pixel_joint(
-    model: PixelJointJEPA,
+    model: PixelVAJEPA,
     u_prev: torch.Tensor,
     u_cur: torch.Tensor,
     a_prev: torch.Tensor,
@@ -134,7 +134,7 @@ def plan_pixel_joint(
     elites_k: int = 24,
     iters: int = 5,
 ) -> torch.Tensor:
-    """Zero-search 1-Shot (mode='1shot') or 4-step chained CEM (mode='cem') for PixelJointJEPA (T=4)."""
+    """Zero-search 1-Shot (mode='1shot') or 4-step chained CEM (mode='cem') for PixelVAJEPA (T=4)."""
     device = u_cur.device
     plan_mask = torch.zeros((1, 7), dtype=torch.bool, device=device)
     plan_mask[:, 3:6] = True
