@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VA-JEPA: Video–Action Joint-Embedding Prediction</title>
+<meta name="description" content="VA-JEPA: one world model, different masks. Forward prediction, action inference, and planning from a single bidirectional Transformer.">
+<meta property="og:title" content="VA-JEPA: Video–Action Joint-Embedding Prediction">
+<meta property="og:description" content="One world model, different masks: forward prediction, action inference, and search-free planning from one Transformer.">
+<meta property="og:image" content="https://zihan-zoe.github.io/VA-JEPA/assets/teaser.png">
+<style>
+  :root{--ink:#1e1b3a;--ink2:#5a5670;--violet:#6a4ce2;--violet-lt:#f4f1fe;--orange:#f47230;--line:#e6e3f0;--bg:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:19px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{text-align:center;padding:64px 0 28px}
+  h1{font-size:46px;line-height:1.15;margin:0 0 6px;letter-spacing:-.5px}
+  h1 .name{color:var(--violet)}
+  .sub{font-size:26px;color:var(--ink2);margin:0 0 26px}
+  .authors{font-size:20px;margin:0}
+  .affil{font-size:18px;color:var(--ink2);margin:4px 0 28px}
+  .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;font-weight:600}
+  .btn:hover{background:var(--violet)}
+  .btn.soon{background:#cfcbdd;color:var(--ink);cursor:default}
+  .teaser{margin:36px 0 8px}
+  .teaser img{width:100%;height:auto;display:block}
+  .quote{font-size:24px;font-style:italic;text-align:center;margin:28px auto 8px;max-width:820px}
+  section{padding:30px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  h2{font-size:30px;margin:0 0 16px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .card{background:var(--violet-lt);border-radius:14px;padding:20px 20px 16px}
+  .card .mask{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+  .card .task{font-size:24px;font-weight:700;color:var(--violet);margin:4px 0 6px}
+  .card p{margin:0;font-size:17px}
+  .fix{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .fix div{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .fix b{color:var(--violet)}
+  pre{background:#f7f6fb;border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto;font-size:15px;line-height:1.5;margin:0}
+  .copy{float:right;margin:-4px 0 8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+  footer{padding:30px 0 50px;color:var(--ink2);font-size:15px;text-align:center;border-top:1px solid var(--line)}
+  footer a{color:var(--ink2)}
+  a{color:var(--violet)}
+  @media (max-width:760px){h1{font-size:32px}.sub{font-size:20px}.cards,.fix{grid-template-columns:1fr}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><span class="name">VA-JEPA</span></h1>
+  <p class="sub">Video–Action Joint-Embedding Prediction</p>
+  <p class="authors">Zihan Jin · Shawn Li · Yuehan Qin · Defu Cao · Yue Zhao</p>
+  <p class="affil">University of Southern California</p>
+  <div class="links">
+    <a class="btn" href="https://github.com/Zihan-Zoe/VA-JEPA/blob/main/paper/VA-JEPA.pdf">Paper (PDF)</a>
+    <a class="btn" href="https://github.com/Zihan-Zoe/VA-JEPA">Code</a>
+    <a class="btn" href="https://huggingface.co/datasets/Zihan-Zoe/VA-JEPA">Data &amp; Checkpoints</a>
+  </div>
+</header>
+
+<div class="teaser"><img src="assets/teaser.png" alt="One model, different masks: masking the future gives forward prediction, masking the actions gives action inference, keeping only the start and goal gives planning."></div>
+
+<p class="quote">Actions are not merely conditions of a world model;<br>they are part of the world being modeled.</p>
+
+<section>
+  <h2>Abstract</h2>
+  <p>Today's JEPA world models learn a single mapping: given the current frame and an action, predict the next frame. Inferring the action behind a transition then needs a separate inverse dynamics model, and planning needs a policy head or thousands of sampled rollouts. We introduce VA-JEPA, which writes a trajectory as one interleaved sequence of frames and actions and trains a single bidirectional Transformer to fill in whatever is masked. Masking the future gives forward prediction, masking the actions gives action inference, and keeping only the start and the goal gives planning: one model, different masks. Planning thus becomes masked inference rather than search. Naive joint training, however, collapses into action blindness: the model predicts frames accurately while its predictions become insensitive to the actions. We identify two causes of this collapse and eliminate both with block-span masking and visual-only regularization. The resulting 1.15M model plans in a single 1.8 ms forward pass without CEM, and this search-free plan already beats the CEM planners of matched and larger baselines on 3D Cube (76–78% vs. at most 66%) and on a Navier–Stokes fluid task (98% vs. 74%); when more accuracy is needed, the same plan warm-starts CEM. Overall, VA-JEPA beats a matched forward-only predictor on three of four core domains and outperforms the 17× larger DINO-WM by 11% on average. It reaches 94% under a moving camera and 100% under brightness and noise shifts, and, trained from raw pixels with the same ViT-Tiny encoder as LeWM at less than half its size, beats LeWM on both tested domains.</p>
+</section>
+
+<section>
+  <h2>One model, different masks</h2>
+  <p>VA-JEPA writes a trajectory as one interleaved sequence of frames and actions, and a single bidirectional Transformer predicts whatever part is masked. Each task is just a different mask on the same weights.</p>
+  <div class="cards">
+    <div class="card"><div class="mask">Mask the future</div><div class="task">Forward prediction</div><p>Predict the frames that follow from the past and the actions.</p></div>
+    <div class="card"><div class="mask">Mask the actions</div><div class="task">Action inference</div><p>Recover the actions that explain an observed transition.</p></div>
+    <div class="card"><div class="mask">Keep start &amp; goal</div><div class="task">Planning</div><p>Fill in the whole action plan in one forward pass, with no search.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Avoiding action blindness</h2>
+  <p>Trained naively, a joint model predicts frames well but ignores the actions. We trace this to two causes and remove both:</p>
+  <div class="fix">
+    <div><b>Block-Span Joint Masking.</b> Random token masking lets the model interpolate a hidden frame from its visible neighbors without reading the action. Masking whole contiguous blocks removes that shortcut.</div>
+    <div><b>Visual-only regularization.</b> One Gaussian regularizer on frames and actions together pushes them into separate subspaces. Regularizing the frame tokens only keeps actions and frames coupled.</div>
+  </div>
+</section>
+
+<section>
+  <h2>BibTeX</h2>
+  <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText);this.textContent='Copied'">Copy</button>
+<pre id="bib">@article{jin2026vajepa,
+  title  = {VA-JEPA: Video--Action Joint-Embedding Prediction},
+  author = {Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
+  year   = {2026}
+}</pre>
+</section>
+</div>
+<footer>
+  Code, result files and checkpoints are released under the MIT License. Third-party environments and models keep their own licenses; see the <a href="https://github.com/Zihan-Zoe/VA-JEPA#license">repository</a>.
+</footer>
+</body>
+</html>
