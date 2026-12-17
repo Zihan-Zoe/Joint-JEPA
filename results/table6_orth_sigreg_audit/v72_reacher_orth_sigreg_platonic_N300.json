@@ -1,0 +1,90 @@
+{
+  "reg": "orth_sigreg_platonic",
+  "n_train": 300,
+  "steps": 3000,
+  "seed": 42,
+  "train": {
+    "n_params": 1166784,
+    "train_sec": 330.7553927260451
+  },
+  "open_loop": {
+    "enc_probe": {
+      "qerr_rad": 0.5516571402549744,
+      "finger_err": 0.016043292358517647,
+      "r2": 0.828430264917723
+    },
+    "rollout": {
+      "1": {
+        "qerr_rad": 1.0971304178237915,
+        "finger_err": 0.035126518458127975,
+        "r2": 0.5148420968822456,
+        "lat_mse": 0.028916800394654274
+      },
+      "4": {
+        "qerr_rad": 1.0701305866241455,
+        "finger_err": 0.04464677721261978,
+        "r2": 0.5240355455682943,
+        "lat_mse": 0.07472614198923111
+      },
+      "10": {
+        "qerr_rad": 1.1346673965454102,
+        "finger_err": 0.05101108178496361,
+        "r2": 0.47714379253827255,
+        "lat_mse": 0.11210639774799347
+      },
+      "20": {
+        "qerr_rad": 1.231554627418518,
+        "finger_err": 0.06813189387321472,
+        "r2": 0.3459834161696025,
+        "lat_mse": 0.24214348196983337
+      }
+    },
+    "counterfactual": {
+      "act_sep_ratio": 1.4013881889982105,
+      "cf_4step_q_sep_rad": 1.1142551898956299
+    },
+    "geometry": {
+      "eff_rank_u": 13.160271644592285,
+      "cond_u": 508059.875,
+      "std_u": 0.9350038766860962
+    },
+    "noisy_tv": {
+      "rel_latent_drift": 0.07868364138534001
+    }
+  },
+  "closed_loop": {
+    "suite1a_cem": {
+      "name": "orth_sigreg_platonic 1A CEM (2-ctx, RH=2)",
+      "sr": 68.0,
+      "final_qerr_rad": 0.2777207848985507,
+      "min_qerr_rad": 0.13812031142563125,
+      "mean_solve_ms": 30.54514435652948,
+      "wall_sec": 29.690044338116422
+    },
+    "suite1b_cem": {
+      "name": "orth_sigreg_platonic 1B HardSwing CEM",
+      "sr": 2.0,
+      "final_qerr_rad": 3.855476915465692,
+      "min_qerr_rad": 3.508850271633128,
+      "mean_solve_ms": 18.59563139190239,
+      "wall_sec": 38.02762342290953
+    },
+    "suite1a_ood_visual": {
+      "name": "orth_sigreg_platonic 1A OOD Bright1.2+Noise",
+      "sr": 34.0,
+      "final_qerr_rad": 0.3973862913369855,
+      "min_qerr_rad": 0.21289301136060704,
+      "mean_solve_ms": 16.43610537133139,
+      "wall_sec": 18.672807498835027
+    },
+    "suite1a_ood_damping": {
+      "name": "orth_sigreg_platonic 1A OOD 2.5x Damping",
+      "sr": 26.0,
+      "final_qerr_rad": 0.2558603390458725,
+      "min_qerr_rad": 0.19566855467631938,
+      "mean_solve_ms": 16.34882122794271,
+      "wall_sec": 19.042614351958036
+    }
+  },
+  "total_wall_sec": 455.8997481521219
+}

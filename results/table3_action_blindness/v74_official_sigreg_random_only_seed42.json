@@ -1,0 +1,91 @@
+{
+  "reg": "official_sigreg",
+  "mask_mode": "random_only",
+  "train": {
+    "n_params": 1152074,
+    "train_sec": 190.1353636761196
+  },
+  "emergence": {
+    "enc_probe": {
+      "qerr_rad": 0.5621556043624878,
+      "finger_err": 0.015881983563303947,
+      "r2": 0.8065682352523397
+    },
+    "eff_rank_u": 13.527596473693848,
+    "cond_u": 515365.15625,
+    "forward": {
+      "1": {
+        "qerr_rad": 0.8286402225494385,
+        "finger_err": 0.04611789062619209,
+        "r2": 0.6697550867556623
+      },
+      "4": {
+        "qerr_rad": 1.0545462369918823,
+        "finger_err": 0.08559706062078476,
+        "r2": 0.563539938930376
+      },
+      "10": {
+        "qerr_rad": 1.503309965133667,
+        "finger_err": 0.12627539038658142,
+        "r2": 0.28938205867741795
+      },
+      "20": {
+        "qerr_rad": 1.892154574394226,
+        "finger_err": 0.1563178449869156,
+        "r2": 0.08691196672639179
+      }
+    },
+    "act_sep_ratio": 0.061649477297439935,
+    "inverse": {
+      "raw10d_r2": -0.0020794082365709343,
+      "mean2d_r2": 0.007678739292192094,
+      "mean2d_mse": 0.19827061891555786
+    },
+    "backward": {
+      "u0_qerr": 1.0457055568695068,
+      "u0_r2": 0.5857167349657617,
+      "u1_qerr": 0.9678311944007874,
+      "u1_r2": 0.5982401340392491
+    },
+    "infilling": {
+      "mid_u3_qerr": 0.863050639629364,
+      "mid_u3_r2": 0.6604603113908409,
+      "plan_mean2d_r2": -0.0002960633731685647
+    }
+  },
+  "closed_loop": {
+    "zs_1shot": {
+      "name": "official_sigreg_random_only ZS-1Shot DirectPlan",
+      "sr": 2.0,
+      "final_qerr_rad": 0.7232522133383179,
+      "min_qerr_rad": 0.630999521990414,
+      "mean_solve_ms": 1.8025188918823634,
+      "wall_sec": 9.785565345082432
+    },
+    "cem_1a": {
+      "name": "official_sigreg_random_only Forward-CEM 1A",
+      "sr": 18.0,
+      "final_qerr_rad": 1.2241105363901479,
+      "min_qerr_rad": 0.4792564300994733,
+      "mean_solve_ms": 11.867797446153048,
+      "wall_sec": 10.079416048945859
+    },
+    "ood_visual": {
+      "name": "official_sigreg_random_only OOD Bright1.2+Noise",
+      "sr": 12.0,
+      "final_qerr_rad": 1.424342411795541,
+      "min_qerr_rad": 0.5050731114194642,
+      "mean_solve_ms": 11.82112277690637,
+      "wall_sec": 11.865232110954821
+    },
+    "ood_damping": {
+      "name": "official_sigreg_random_only OOD 2.5x Damping",
+      "sr": 8.0,
+      "final_qerr_rad": 0.8891185466094714,
+      "min_qerr_rad": 0.5657062685371324,
+      "mean_solve_ms": 11.881298138590356,
+      "wall_sec": 10.45880978484638
+    }
+  },
+  "wall_sec": 244.05453956103884
+}

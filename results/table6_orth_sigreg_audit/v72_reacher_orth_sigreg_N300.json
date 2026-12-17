@@ -1,0 +1,90 @@
+{
+  "reg": "orth_sigreg",
+  "n_train": 300,
+  "steps": 3000,
+  "seed": 42,
+  "train": {
+    "n_params": 1150400,
+    "train_sec": 69.36051062401384
+  },
+  "open_loop": {
+    "enc_probe": {
+      "qerr_rad": 0.5143705010414124,
+      "finger_err": 0.012900335714221,
+      "r2": 0.8520972598486871
+    },
+    "rollout": {
+      "1": {
+        "qerr_rad": 0.8975734710693359,
+        "finger_err": 0.023109199479222298,
+        "r2": 0.6173388712417435,
+        "lat_mse": 0.022084252908825874
+      },
+      "4": {
+        "qerr_rad": 1.006880521774292,
+        "finger_err": 0.029870647937059402,
+        "r2": 0.5243918242369616,
+        "lat_mse": 0.048189081251621246
+      },
+      "10": {
+        "qerr_rad": 1.0694105625152588,
+        "finger_err": 0.03658323734998703,
+        "r2": 0.44181304589898096,
+        "lat_mse": 0.0908038541674614
+      },
+      "20": {
+        "qerr_rad": 1.3121521472930908,
+        "finger_err": 0.049924999475479126,
+        "r2": 0.18559913304994968,
+        "lat_mse": 0.18618683516979218
+      }
+    },
+    "counterfactual": {
+      "act_sep_ratio": 1.3893490172663105,
+      "cf_4step_q_sep_rad": 1.511161208152771
+    },
+    "geometry": {
+      "eff_rank_u": 13.431406021118164,
+      "cond_u": 590446.5,
+      "std_u": 0.9470287561416626
+    },
+    "noisy_tv": {
+      "rel_latent_drift": 0.07651344185108142
+    }
+  },
+  "closed_loop": {
+    "suite1a_cem": {
+      "name": "orth_sigreg 1A CEM (2-ctx, RH=2)",
+      "sr": 82.0,
+      "final_qerr_rad": 0.10511128218306247,
+      "min_qerr_rad": 0.08897317503582754,
+      "mean_solve_ms": 26.01436747928822,
+      "wall_sec": 12.30271526495926
+    },
+    "suite1b_cem": {
+      "name": "orth_sigreg 1B HardSwing CEM",
+      "sr": 0.0,
+      "final_qerr_rad": 4.043272797697792,
+      "min_qerr_rad": 3.747301084357513,
+      "mean_solve_ms": 26.390140105504543,
+      "wall_sec": 24.243310000980273
+    },
+    "suite1a_ood_visual": {
+      "name": "orth_sigreg 1A OOD Bright1.2+Noise",
+      "sr": 54.0,
+      "final_qerr_rad": 0.2576697786543143,
+      "min_qerr_rad": 0.14758044817368504,
+      "mean_solve_ms": 24.912240823315834,
+      "wall_sec": 13.549525080015883
+    },
+    "suite1a_ood_damping": {
+      "name": "orth_sigreg 1A OOD 2.5x Damping",
+      "sr": 30.0,
+      "final_qerr_rad": 0.16978072951355538,
+      "min_qerr_rad": 0.15522398160165413,
+      "mean_solve_ms": 38.26345907983995,
+      "wall_sec": 23.581734284060076
+    }
+  },
+  "total_wall_sec": 157.95112838991918
+}

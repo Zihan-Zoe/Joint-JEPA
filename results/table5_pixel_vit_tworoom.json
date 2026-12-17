@@ -1,0 +1,32 @@
+{
+  "tworoom": {
+    "lewm": {
+      "train": {
+        "n_params": 18034478,
+        "train_sec": 925.0281862239353
+      },
+      "cem": {
+        "sr": 84.0,
+        "dist_px": 23.1,
+        "wall_s": 17.3
+      }
+    },
+    "pixel_joint_jepa": {
+      "train": {
+        "n_params": 8154442,
+        "train_sec": 700.8838828550652
+      },
+      "1shot": {
+        "sr": 88.0,
+        "dist_px": 18.4,
+        "wall_s": 3.4
+      },
+      "cem": {
+        "sr": 82.0,
+        "dist_px": 19.3,
+        "wall_s": 5.9
+      }
+    }
+  },
+  "wall_sec": 1735.4908152869903
+}

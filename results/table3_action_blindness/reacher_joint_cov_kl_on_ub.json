@@ -1,0 +1,111 @@
+{
+  "reg": "coupled_v3",
+  "mask_mode": "joint",
+  "tag": "coupled_v3",
+  "n_train": 300,
+  "steps": 3000,
+  "t_win": 5,
+  "d_lat": 128,
+  "seed": 42,
+  "train": {
+    "n_params": 1200970,
+    "train_sec": 473.41015984490514
+  },
+  "open_loop_and_geometry": {
+    "enc_probe": {
+      "qerr_rad": 0.7087745070457458,
+      "finger_err": 0.045907922089099884,
+      "r2": 0.7502318988019173
+    },
+    "rollout": {
+      "1": {
+        "qerr_rad": 0.693615734577179,
+        "finger_err": 0.0446658693253994,
+        "r2": 0.7932701134687437,
+        "lat_mse": 0.11298097670078278
+      },
+      "4": {
+        "qerr_rad": 0.8368451595306396,
+        "finger_err": 0.08169937133789062,
+        "r2": 0.7246723849273973,
+        "lat_mse": 0.1623334288597107
+      },
+      "10": {
+        "qerr_rad": 1.1156883239746094,
+        "finger_err": 0.11764855682849884,
+        "r2": 0.6312941735070017,
+        "lat_mse": 0.19133388996124268
+      },
+      "20": {
+        "qerr_rad": 1.5083398818969727,
+        "finger_err": 0.14489920437335968,
+        "r2": 0.37563721417778717,
+        "lat_mse": 0.19500002264976501
+      }
+    },
+    "inverse_dynamics": {
+      "mse": 0.9998489618301392,
+      "r2": -0.001531435512374113,
+      "mean_torque_mse": 0.19798673689365387,
+      "mean_torque_r2": -0.0019357071622729816
+    },
+    "counterfactual": {
+      "act_sep_ratio": 0.006381167129611481,
+      "cf_4step_q_sep_rad": 0.01203368790447712
+    },
+    "geometry": {
+      "eff_rank_u": 63.55499267578125,
+      "cond_u": 2957.213623046875,
+      "eff_rank_b": 63.751338958740234,
+      "cond_b": 11296568.0,
+      "eff_rank_all": 123.64591217041016,
+      "cond_all": 3.950066089630127,
+      "shared_dims": 128,
+      "video_priv_dims": 0,
+      "action_priv_dims": 0,
+      "dormant_dims": 0,
+      "subspace_overlap_top16": 0.014846350066363811,
+      "coupled_v3_tr_A": 55.4349479675293,
+      "coupled_v3_active_gt05": 0
+    },
+    "noisy_tv": {
+      "rel_latent_drift": 0.314411538806311,
+      "noisy_qerr_rad": 0.8176432847976685
+    }
+  },
+  "closed_loop": {
+    "suite1a_1shot": {
+      "name": "coupled_v3 1A Direct-1Shot (RH=2)",
+      "sr": 0.0,
+      "final_qerr_rad": 0.7398705848835749,
+      "min_qerr_rad": 0.6743730078783815,
+      "mean_solve_ms": 1.6328916577622294,
+      "wall_sec": 19.638491339050233
+    },
+    "suite1a_cem": {
+      "name": "coupled_v3 1A Forward-CEM (RH=2)",
+      "sr": 2.0,
+      "final_qerr_rad": 0.8980737083647652,
+      "min_qerr_rad": 0.5586795162876429,
+      "mean_solve_ms": 60.045996300974174,
+      "wall_sec": 30.69692758610472
+    },
+    "suite1b_cem": {
+      "name": "coupled_v3 1B HardSwing CEM (RH=2)",
+      "sr": 0.0,
+      "final_qerr_rad": 3.9343409438402324,
+      "min_qerr_rad": 3.7104167921891413,
+      "mean_solve_ms": 96.68186653289013,
+      "wall_sec": 78.689827430062
+    },
+    "suite1a_ood_noisy": {
+      "name": "coupled_v3 1A OOD Bright1.2+Noise CEM",
+      "sr": 8.0,
+      "final_qerr_rad": 0.8260851223195612,
+      "min_qerr_rad": 0.5563240164577,
+      "mean_solve_ms": 58.400415052988066,
+      "wall_sec": 31.769734751898795
+    }
+  },
+  "total_wall_sec": 651.2464320068248
+}

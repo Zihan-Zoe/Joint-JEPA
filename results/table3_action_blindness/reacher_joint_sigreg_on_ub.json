@@ -1,0 +1,109 @@
+{
+  "reg": "pure_orth_sigreg",
+  "mask_mode": "joint",
+  "tag": "pure_orth_sigreg",
+  "n_train": 300,
+  "steps": 3000,
+  "t_win": 5,
+  "d_lat": 128,
+  "seed": 42,
+  "train": {
+    "n_params": 1168074,
+    "train_sec": 179.40599408512935
+  },
+  "open_loop_and_geometry": {
+    "enc_probe": {
+      "qerr_rad": 0.7067676782608032,
+      "finger_err": 0.020555205643177032,
+      "r2": 0.7309619634437412
+    },
+    "rollout": {
+      "1": {
+        "qerr_rad": 1.4156614542007446,
+        "finger_err": 0.04629195109009743,
+        "r2": 0.23353972082774288,
+        "lat_mse": 0.07960999757051468
+      },
+      "4": {
+        "qerr_rad": 1.3010514974594116,
+        "finger_err": 0.06117666885256767,
+        "r2": 0.31144998606579655,
+        "lat_mse": 0.17910754680633545
+      },
+      "10": {
+        "qerr_rad": 1.529527187347412,
+        "finger_err": 0.08606065064668655,
+        "r2": 0.17635618105061668,
+        "lat_mse": 0.4425295889377594
+      },
+      "20": {
+        "qerr_rad": 1.5834040641784668,
+        "finger_err": 0.09745997190475464,
+        "r2": 0.13601003617403085,
+        "lat_mse": 0.6116042137145996
+      }
+    },
+    "inverse_dynamics": {
+      "mse": 0.9994910955429077,
+      "r2": -0.0011729774342528199,
+      "mean_torque_mse": 0.19788987934589386,
+      "mean_torque_r2": -0.0014455385058205206
+    },
+    "counterfactual": {
+      "act_sep_ratio": 1.3714122121237609,
+      "cf_4step_q_sep_rad": 0.9472652673721313
+    },
+    "geometry": {
+      "eff_rank_u": 11.975640296936035,
+      "cond_u": 1126737.625,
+      "eff_rank_b": 34.56758117675781,
+      "cond_b": 24159070.0,
+      "eff_rank_all": 33.66936111450195,
+      "cond_all": 41014.734375,
+      "shared_dims": 128,
+      "video_priv_dims": 0,
+      "action_priv_dims": 0,
+      "dormant_dims": 0,
+      "subspace_overlap_top16": 0.3048979938030243
+    },
+    "noisy_tv": {
+      "rel_latent_drift": 0.06672510894629334,
+      "noisy_qerr_rad": 0.8386695384979248
+    }
+  },
+  "closed_loop": {
+    "suite1a_1shot": {
+      "name": "pure_orth_sigreg 1A Direct-1Shot (RH=2)",
+      "sr": 2.0,
+      "final_qerr_rad": 0.7399224292273096,
+      "min_qerr_rad": 0.679010865550679,
+      "mean_solve_ms": 1.6405423071492857,
+      "wall_sec": 10.036808585980907
+    },
+    "suite1a_cem": {
+      "name": "pure_orth_sigreg 1A Forward-CEM (RH=2)",
+      "sr": 30.0,
+      "final_qerr_rad": 0.44241850073157124,
+      "min_qerr_rad": 0.2485386737772896,
+      "mean_solve_ms": 9.519342869882369,
+      "wall_sec": 9.085990206804127
+    },
+    "suite1b_cem": {
+      "name": "pure_orth_sigreg 1B HardSwing CEM (RH=2)",
+      "sr": 0.0,
+      "final_qerr_rad": 3.378438158114069,
+      "min_qerr_rad": 3.0751983866072607,
+      "mean_solve_ms": 9.242066497099586,
+      "wall_sec": 15.953186403028667
+    },
+    "suite1a_ood_noisy": {
+      "name": "pure_orth_sigreg 1A OOD Bright1.2+Noise CEM",
+      "sr": 30.0,
+      "final_qerr_rad": 0.5404889492242964,
+      "min_qerr_rad": 0.3128064956605349,
+      "mean_solve_ms": 9.165751021444512,
+      "wall_sec": 10.476936142891645
+    }
+  },
+  "total_wall_sec": 241.44222676404752
+}

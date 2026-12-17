@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.h5
+*.hdf5
+.DS_Store
+.venv/
+outputs/
+wandb/
