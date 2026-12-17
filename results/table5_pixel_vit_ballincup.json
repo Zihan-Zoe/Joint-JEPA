@@ -31,7 +31,7 @@
         "cold_start": true
       }
     },
-    "pixel_joint_jepa": {
+    "pixel_vajp": {
       "train": {
         "n_params": 8153672,
         "train_sec": 1209.6272225570865

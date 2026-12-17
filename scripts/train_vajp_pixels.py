@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train end-to-end from-scratch raw-pixel ViT-Tiny PixelVAJEPA (8.15M params, T=4).
+"""Train end-to-end from-scratch raw-pixel ViT-Tiny PixelVAJP (8.15M params, T=4).
 
 Expected input `.pt` dataset format:
     {
@@ -20,7 +20,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from va_jepa import PixelVAJEPA, va_jepa_loss  # noqa: E402
+from vajp import PixelVAJP, vajp_loss  # noqa: E402
 
 IM_MEAN = torch.tensor([0.485, 0.456, 0.406], dtype=torch.float32)
 IM_STD = torch.tensor([0.229, 0.224, 0.225], dtype=torch.float32)
@@ -39,7 +39,7 @@ def train(args: argparse.Namespace) -> None:
     act_eps = act_eps[: args.n_train]
     act_dim = int(act_eps[0].shape[-1])
 
-    model = PixelVAJEPA(
+    model = PixelVAJP(
         action_dim=act_dim,
         d_lat=192,
         n_layers=4,
@@ -48,7 +48,7 @@ def train(args: argparse.Namespace) -> None:
         reg_weight=args.reg_weight,
     ).to(device)
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"[Pixel VA-JEPA] params={n_params:,} sigreg={args.sigreg} N={len(pix_eps)} steps={args.steps}", flush=True)
+    print(f"[Pixel VAJP] params={n_params:,} sigreg={args.sigreg} N={len(pix_eps)} steps={args.steps}", flush=True)
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-3)
     sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.steps, eta_min=args.lr * 0.05)
@@ -74,7 +74,7 @@ def train(args: argparse.Namespace) -> None:
             b_seq = model.a_enc(act)
             mask = model.sample_block_masks(args.batch_size, device)
             u_hat, a_hat = model.forward_masked(u_seq, b_seq, mask)
-            loss, stats = va_jepa_loss(
+            loss, stats = vajp_loss(
                 u_hat, u_seq, a_hat, act, mask, model.sigreg, sub_steps=args.sub_steps, reg_weight=args.reg_weight
             )
 
@@ -95,11 +95,11 @@ def train(args: argparse.Namespace) -> None:
         out_path = Path(args.out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"model": model.state_dict(), "args": vars(args)}, out_path)
-        print(f"Saved Pixel VA-JEPA checkpoint to {out_path}", flush=True)
+        print(f"Saved Pixel VAJP checkpoint to {out_path}", flush=True)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train from-scratch raw-pixel ViT-Tiny Pixel VA-JEPA.")
+    parser = argparse.ArgumentParser(description="Train from-scratch raw-pixel ViT-Tiny Pixel VAJP.")
     parser.add_argument("--data", type=str, required=True, help="Path to raw-pixel .pt dataset.")
     parser.add_argument("--sigreg", type=str, default="orth", choices=["orth", "iid"])
     parser.add_argument("--reg_weight", type=float, default=0.09)

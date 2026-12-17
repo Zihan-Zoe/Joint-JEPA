@@ -1,6 +1,6 @@
-"""VA-JEPA: Video–Action Joint-Embedding Prediction."""
+"""Masked Video–Action Prediction."""
 
-from va_jepa.masks import (
+from vajp.masks import (
     make_forward_block_mask,
     make_inverse_block_mask,
     make_planning_block_mask,
@@ -8,20 +8,20 @@ from va_jepa.masks import (
     make_unseen_infill_mask,
     sample_block_span_masks,
 )
-from va_jepa.metrics import effective_rank, eval_counterfactual_actsep, fit_ridge_probe
-from va_jepa.model import ForwardOnlyJEPA, VAJEPABlock, PixelVAJEPA, va_jepa_loss
-from va_jepa.planner import plan_1shot, plan_forward_cem, plan_joint_cem, plan_pixel_joint
-from va_jepa.sigreg import FlexibleSIGReg, measure_sigreg_estimator_variance
+from vajp.metrics import effective_rank, eval_counterfactual_actsep, fit_ridge_probe
+from vajp.model import ForwardOnlyPredictor, VAJPBlock, PixelVAJP, vajp_loss
+from vajp.planner import plan_1shot, plan_forward_cem, plan_joint_cem, plan_pixel_joint
+from vajp.sigreg import FlexibleSIGReg, measure_sigreg_estimator_variance
 
 __all__ = [
     "FlexibleSIGReg",
-    "ForwardOnlyJEPA",
-    "VAJEPABlock",
-    "PixelVAJEPA",
+    "ForwardOnlyPredictor",
+    "VAJPBlock",
+    "PixelVAJP",
     "effective_rank",
     "eval_counterfactual_actsep",
     "fit_ridge_probe",
-    "va_jepa_loss",
+    "vajp_loss",
     "make_forward_block_mask",
     "make_inverse_block_mask",
     "make_planning_block_mask",

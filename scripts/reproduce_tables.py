@@ -15,10 +15,10 @@ def load(rel: str) -> dict:
 
 
 def main() -> None:
-    print("=== TABLE 1 & 2: Main 4-Domain VA-JEPA (N=300, Seed 42) ===")
+    print("=== TABLE 1 & 2: Main 4-Domain VAJP (N=300, Seed 42) ===")
     for env in ("tworoom", "cube", "pusht", "reacher"):
-        jo = load(f"table1_table2_main_4envs/v76_joint_jepa_{env}_seed42.json")
-        ji = load(f"table1_table2_main_4envs/v76_joint_jepa_iid_{env}_seed42.json")
+        jo = load(f"table1_table2_main_4envs/v76_vajp_{env}_seed42.json")
+        ji = load(f"table1_table2_main_4envs/v76_vajp_iid_{env}_seed42.json")
         om = jo["open_and_unseen_masks"]
         print(
             f"  {env:8s} | Joint-iid 1Shot/CEM: {ji['cl_1shot']['sr']:5.1f}% / {ji['cl_cem']['sr']:5.1f}% "
@@ -58,16 +58,16 @@ def main() -> None:
     v78_tr = load("table5_pixel_vit_tworoom.json")
     v78_bc = load("table5_pixel_vit_ballincup.json")
     tr_l = v78_tr["tworoom"]["lewm"]["cem"]
-    tr_j = v78_tr["tworoom"]["pixel_joint_jepa"]
+    tr_j = v78_tr["tworoom"]["pixel_vajp"]
     bc_l = v78_bc["ballincup"]["lewm_v64b_sameckpt"]["pure_cem"]
-    bc_j = v78_bc["ballincup"]["pixel_joint_jepa"]
+    bc_j = v78_bc["ballincup"]["pixel_vajp"]
     print(
         f"  TwoRoom  | Official LeWM (18.03M) CEM: {tr_l['sr']:5.1f}% ({tr_l['dist_px']}px, {tr_l['wall_s']}s) "
-        f"| Pixel VA-JEPA (8.15M) 1Shot/CEM: {tr_j['1shot']['sr']:5.1f}% ({tr_j['1shot']['wall_s']}s) / {tr_j['cem']['sr']:5.1f}%"
+        f"| Pixel VAJP (8.15M) 1Shot/CEM: {tr_j['1shot']['sr']:5.1f}% ({tr_j['1shot']['wall_s']}s) / {tr_j['cem']['sr']:5.1f}%"
     )
     print(
         f"  BallInCup| Official LeWM (18.03M) CEM: {bc_l['sr']:5.1f}% ({bc_l['wall_s']}s) "
-        f"| Pixel VA-JEPA (8.15M) 1Shot/CEM: {bc_j['1shot']['sr']:5.1f}% ({bc_j['1shot']['ball_cm']}cm) / {bc_j['cem']['sr']:5.1f}% ({bc_j['cem']['ball_cm']}cm)"
+        f"| Pixel VAJP (8.15M) 1Shot/CEM: {bc_j['1shot']['sr']:5.1f}% ({bc_j['1shot']['ball_cm']}cm) / {bc_j['cem']['sr']:5.1f}% ({bc_j['cem']['ball_cm']}cm)"
     )
 
 

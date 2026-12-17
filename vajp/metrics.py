@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from va_jepa.masks import make_forward_block_mask
-from va_jepa.model import VAJEPABlock
+from vajp.masks import make_forward_block_mask
+from vajp.model import VAJPBlock
 
 
 def effective_rank(z: np.ndarray) -> float:
@@ -36,7 +36,7 @@ def fit_ridge_probe(
 
 @torch.no_grad()
 def eval_counterfactual_actsep(
-    model: VAJEPABlock, u_va: torch.Tensor, a_va: torch.Tensor
+    model: VAJPBlock, u_va: torch.Tensor, a_va: torch.Tensor
 ) -> float:
     """Counterfactual Action Separation Ratio (ActSepRatio): ||u(+a) - u(-a)|| / baseline_sep.
 

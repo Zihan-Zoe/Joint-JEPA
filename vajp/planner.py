@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import torch
 
-from va_jepa.masks import make_forward_block_mask, make_planning_block_mask
-from va_jepa.model import ForwardOnlyJEPA, VAJEPABlock, PixelVAJEPA
+from vajp.masks import make_forward_block_mask, make_planning_block_mask
+from vajp.model import ForwardOnlyPredictor, VAJPBlock, PixelVAJP
 
 
 @torch.no_grad()
 def plan_1shot(
-    model: VAJEPABlock,
+    model: VAJPBlock,
     u_prev: torch.Tensor,
     u_cur: torch.Tensor,
     a_prev: torch.Tensor,
@@ -34,7 +34,7 @@ def plan_1shot(
 
 @torch.no_grad()
 def plan_joint_cem(
-    model: VAJEPABlock,
+    model: VAJPBlock,
     u_prev: torch.Tensor,
     u_cur: torch.Tensor,
     a_prev: torch.Tensor,
@@ -78,7 +78,7 @@ def plan_joint_cem(
 
 @torch.no_grad()
 def plan_forward_cem(
-    model: ForwardOnlyJEPA,
+    model: ForwardOnlyPredictor,
     u_prev: torch.Tensor,
     u_cur: torch.Tensor,
     a_prev: torch.Tensor,
@@ -90,7 +90,7 @@ def plan_forward_cem(
     elites_k: int = 24,
     iters: int = 5,
 ) -> torch.Tensor:
-    """Standard CEM planner for the parameter-matched ForwardOnlyJEPA control baseline."""
+    """Standard CEM planner for the parameter-matched ForwardOnlyPredictor control baseline."""
     device = u_cur.device
     mu = torch.zeros((horizon, model.act_dim), device=device)
     std = torch.ones_like(mu)
@@ -122,7 +122,7 @@ def plan_forward_cem(
 
 @torch.no_grad()
 def plan_pixel_joint(
-    model: PixelVAJEPA,
+    model: PixelVAJP,
     u_prev: torch.Tensor,
     u_cur: torch.Tensor,
     a_prev: torch.Tensor,
@@ -134,7 +134,7 @@ def plan_pixel_joint(
     elites_k: int = 24,
     iters: int = 5,
 ) -> torch.Tensor:
-    """Zero-search 1-Shot (mode='1shot') or 4-step chained CEM (mode='cem') for PixelVAJEPA (T=4)."""
+    """Zero-search 1-Shot (mode='1shot') or 4-step chained CEM (mode='cem') for PixelVAJP (T=4)."""
     device = u_cur.device
     plan_mask = torch.zeros((1, 7), dtype=torch.bool, device=device)
     plan_mask[:, 3:6] = True
