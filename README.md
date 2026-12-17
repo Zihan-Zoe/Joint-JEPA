@@ -15,7 +15,7 @@
 
 ## Overview
 
-Today's JEPA world models learn one mapping: given the current frame and an action, predict the next frame. Inferring the action behind a transition then needs a separate inverse model, and planning needs a policy head or thousands of sampled rollouts.
+Today's latent world models learn one mapping: given the current frame and an action, predict the next frame. Inferring the action behind a transition then needs a separate inverse model, and planning needs a policy head or thousands of sampled rollouts.
 
 The **Video–Action Joint Predictor (VAJP)** writes a trajectory as one interleaved sequence of frames and actions and trains a single bidirectional Transformer to fill in whatever is masked:
 
