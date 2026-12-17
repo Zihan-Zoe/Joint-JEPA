@@ -104,7 +104,7 @@ python scripts/train_va_jepa_pixels.py --data path/to/pixels.pt --sigreg orth
 ## Citation
 
 ```bibtex
-@article{jin2026jointjepa,
+@article{jin2026vajepa,
   title={VA-JEPA: Video--Action Joint-Embedding Prediction},
   author={Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
   year={2026}
